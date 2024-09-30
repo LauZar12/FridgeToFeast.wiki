@@ -4,19 +4,19 @@
 
 Aspectos Cumplidos:
 
-- Formularios de usuario amigables(user/forms): Los formularios utilizan clases CSS para mejorar la experiencia del usuario, lo cual facilita la interacción y mejora la accesibilidad​.
+- Formularios de usuario amigables(forms): Los formularios utilizan clases CSS para mejorar la experiencia del usuario, lo cual facilita la interacción y mejora la accesibilidad​.
 
-- Interfaz visual para estadísticas (statistic/Views): La implementación de visualizaciones gráficas usando Matplotlib para mostrar datos como los ingredientes más usados proporciona una interfaz más amigable e intuitiva para los usuarios​.
+- Interfaz visual para estadísticas(statistic/Views): La implementación de visualizaciones gráficas usando Matplotlib para mostrar datos como los ingredientes más usados proporciona una interfaz más amigable e intuitiva para los usuarios​.
 
-- Interfaz de historial (recipe/views): La vista de historial de recetas ofrece paginación y un diseño claro, facilitando a los usuarios el acceso a sus recetas anteriores​.
+- Interfaz de historial (recipe/views): La vista de historial de recetas ofrece un diseño claro, facilitando a los usuarios el acceso a sus recetas anteriores​.
 
 - Registro y autenticación personalizados(user/authentication)​(user/views): La personalización del registro y el login mejora la experiencia del usuario al permitir que use su correo electrónico como nombre de usuario​.
 
 Aspectos a Mejorar:
 
-- Mensajes de error y validación: Implementar mensajes de error más descriptivos y validaciones del lado del cliente para mejorar la retroalimentación inmediata al usuario.
+- Mensajes de error y validación: Implementar mensajes de error más descriptivos y validaciones del lado del cliente para mejorar la retroalimentación inmediata al usuario como también la creación de ingredientes.
 
-Áreas para inversion:
+Áreas para inversión:
 
 - Herramientas de diseño UI/UX: Invertir en herramientas avanzadas de diseño y pruebas de usuario para mejorar la interfaz y la experiencia del usuario.
 
@@ -24,7 +24,7 @@ Aspectos a Mejorar:
 
 Aspectos Cumplidos:
 
-- Django como Framework: Usar Django garantiza un buen nivel de compatibilidad con diversos sistemas operativos y bases de datos​.
+- Django como Framework: Usar Django y seguir sus patrones de diseño para ayudar a mantener la compatibilidad con diversas bases de datos y sistemas operativos
 
 Aspectos a Mejorar:
 
