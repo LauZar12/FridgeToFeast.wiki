@@ -10,7 +10,7 @@ Aspectos Cumplidos:
 
 Aspectos a Mejorar:
 
-Mensajes de error y validación: Implementar mensajes de error más descriptivos y validaciones del lado del cliente para mejorar la retroalimentación inmediata al usuario.
+- Mensajes de error y validación: Implementar mensajes de error más descriptivos y validaciones del lado del cliente para mejorar la retroalimentación inmediata al usuario.
 
 **Compatibilidad**
 
