@@ -4,7 +4,7 @@
 
 Aspectos Cumplidos:
 
-- Formularios de usuario amigables(forms): Los formularios utilizan clases CSS para mejorar la experiencia del usuario, lo cual facilita la interacción y mejora la accesibilidad​.
+- Formularios de usuario amigables(forms): Los formularios utilizan clases CSS para mejorar la experiencia del usuario, lo cual facilita la interacción.
 
 - Interfaz visual para estadísticas(statistic/Views): La implementación de visualizaciones gráficas usando Matplotlib para mostrar datos como los ingredientes más usados proporciona una interfaz más amigable e intuitiva para los usuarios​.
 
