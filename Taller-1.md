@@ -65,3 +65,82 @@ Protección contra ataques comunes: Implementar protecciones contra ataques como
 Áreas para Inversión:
 
 - Auditorías de seguridad: Realizar auditorías de seguridad regulares y pruebas de penetración para identificar y mitigar vulnerabilidades.
+
+# Inversion de dependencias
+
+Antes de aplicar el principio DIP, la función create_ingredient interactúa directamente con el modelo Ingredient para crear y guardar ingredientes en la base de datos. Esto hace que la función esté acoplada a los detalles de implementación del modelo, lo cual dificulta cambiar la lógica o realizar pruebas unitarias.
+
+``` python
+@login_required
+def create_ingredient(request):
+    if request.method == "POST":
+        new_name = request.POST.get("name")
+        quantity = request.POST.get("quantity")
+        unit = request.POST.get("unit")
+        if new_name == "":
+            ingredients = Ingredient.objects.all()
+            return render(
+                request, "list_ingredients.html", {"ingredients": ingredients, "error": "Title and description is required"}
+            )
+        ingredient = Ingredient(name=new_name, user=request.user, quantity=quantity, unit=unit)
+        ingredient.save()
+        return redirect("/kitchen/")
+    else:
+        return redirect("/kitchen/")
+```
+En este código, la función tiene dos responsabilidades:
+
+1. Gestionar la lógica de creación del ingrediente.
+2. Manipular la base de datos directamente a través del modelo Ingredient.
+
+## Refactorización para Aplicar DIP
+### Paso 1: Crear una Clase de Servicio
+
+Creamos una clase IngredientService que encapsule la lógica de creación de ingredientes, separando la interacción directa con el modelo. Esto permite que la lógica de creación sea fácilmente modificable o reemplazable sin afectar la vista.
+
+``` python
+class IngredientService:
+    def create_ingredient(self, name, quantity, unit, user):
+        if not name:
+            raise ValueError("El nombre es obligatorio")
+        ingredient = Ingredient(name=name, quantity=quantity, unit=unit, user=user)
+        ingredient.save()
+        return ingredient
+
+```
+### Paso 2: Modificar la Función create_ingredient para Usar el Servicio
+
+Refactorizamos la función create_ingredient para depender de IngredientService en lugar de interactuar directamente con el modelo. De esta forma, la función es más flexible y podemos modificar la lógica del servicio sin cambiar el código de la vista.
+
+
+``` python
+from .models import IngredientService
+
+@login_required
+def create_ingredient(request, ingredient_service=IngredientService()):
+    if request.method == "POST":
+        new_name = request.POST.get("name")
+        quantity = request.POST.get("quantity")
+        unit = request.POST.get("unit")
+        
+        try:
+            ingredient_service.create_ingredient(new_name, quantity, unit, request.user)
+        except ValueError as e:
+            ingredients = Ingredient.objects.filter(user=request.user)
+            return render(
+                request, "list_ingredients.html", {"ingredients": ingredients, "error": str(e)}
+            )
+
+        return redirect("/kitchen/")
+    else:
+        return redirect("/kitchen/")
+
+``` 
+
+### Beneficios del Cambio:
+
+**Desacoplamiento**: La función ya no depende directamente del modelo Ingredient, lo que facilita cambiar la lógica de creación de ingredientes sin tocar la vista.
+
+**Testeabilidad**: Ahora es posible inyectar una versión mock del IngredientService para realizar pruebas unitarias sin necesidad de interactuar con la base de datos.
+
+**Flexibilidad**: Si en el futuro la lógica de creación de ingredientes cambia, solo es necesario modificar el servicio, manteniendo la vista intacta.
