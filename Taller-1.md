@@ -151,13 +151,11 @@ def create_ingredient(request, ingredient_service=IngredientService()):
 ### paso 1: Separar Ingredientes de Recetas
  
 Crearemos una nueva clase Ingredient que representará los ingredientes de forma independiente.
-``` pyhton
-from django.db import models
+
+`from django.db import models
 
 class Ingredient(models.Model):
     name = models.CharField(max_length=100)
-    # Puedes agregar más campos aquí si necesitas detalles adicionales por ingrediente.
 
     def __str__(self):
-        return self.name
-```
+        return self.name`
