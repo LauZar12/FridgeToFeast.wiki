@@ -146,7 +146,7 @@ def create_ingredient(request, ingredient_service=IngredientService()):
 **Flexibilidad**: Si en el futuro la lógica de creación de ingredientes cambia, solo es necesario modificar el servicio, manteniendo la vista intacta.
 
 
-##Normalización de modelos
+## Normalización de modelos
 
 ### paso 1: Separar Ingredientes de Recetas
  
