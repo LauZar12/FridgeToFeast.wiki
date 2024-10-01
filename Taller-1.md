@@ -144,3 +144,20 @@ def create_ingredient(request, ingredient_service=IngredientService()):
 **Testeabilidad**: Ahora es posible inyectar una versión mock del IngredientService para realizar pruebas unitarias sin necesidad de interactuar con la base de datos.
 
 **Flexibilidad**: Si en el futuro la lógica de creación de ingredientes cambia, solo es necesario modificar el servicio, manteniendo la vista intacta.
+
+
+##Normalización de modelos
+
+### paso 1: Separar Ingredientes de Recetas
+ 
+Crearemos una nueva clase Ingredient que representará los ingredientes de forma independiente.
+``` pyhton
+from django.db import models
+
+class Ingredient(models.Model):
+    name = models.CharField(max_length=100)
+    # Puedes agregar más campos aquí si necesitas detalles adicionales por ingrediente.
+
+    def __str__(self):
+        return self.name
+```
