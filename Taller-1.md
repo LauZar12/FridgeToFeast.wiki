@@ -73,7 +73,8 @@ El objetivo del Patrón Decorator es agregar funcionalidades dinámicas a los fo
 ### Cambios realizados:
 FormValidationDecorator es un decorador que añade validaciones personalizadas dinámicamente, sin modificar directamente las clases de formulario. Esto permite agregar más flexibilidad y manejo condicional sin tocar la estructura de la clase original.
 
-```from django import forms
+``` python
+from django import forms
 from django.utils.translation import gettext_lazy as _
 
 # Decorador para agregar validaciones adicionales al formulario
@@ -146,7 +147,7 @@ class RecipeForm(forms.Form):
 class IngredientForm(forms.ModelForm):
     class Meta:
         model = Ingredient
-        fields = ['name'] 
+        fields = ['name']
 ```
 
 # Inversion de dependencias
