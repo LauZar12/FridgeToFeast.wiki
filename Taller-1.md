@@ -69,9 +69,9 @@ Protección contra ataques comunes: Implementar protecciones contra ataques como
 # Aplicación de patrón de diseño de Python.
 
 ## 1. Aplicando el Patrón Decorator a los Formularios:
-El objetivo del Patrón Decorator es agregar funcionalidades dinámicas a los formularios (como validaciones adicionales) sin modificar la clase base del formulario. Esto es útil si queremos agregar validaciones específicas según el tipo de receta o ingrediente.
+
 ### Cambios realizados:
-FormValidationDecorator es un decorador que añade validaciones personalizadas dinámicamente, sin modificar directamente las clases de formulario. Esto permite agregar más flexibilidad y manejo condicional sin tocar la estructura de la clase original.
+Con FormValidationDecorator básicamente se pueden añadir validaciones personalizadas de manera dinámica aún cuando no se modifican de manera directa  las clases del formulario. Por lo que la flexibilidad y manejo condicional es mayor. 
 
 ``` python
 from django import forms
@@ -220,10 +220,10 @@ class IngredientForm(forms.ModelForm):
 ```
 _La idea de cambiar el código actual, que utiliza el Patrón Factory Method, al Patrón Decorator tiene que ver con mejorar la extensibilidad y flexibilidad del código, especialmente en casos donde se necesita agregar funcionalidades adicionales o modificar el comportamiento del formulario sin alterar su estructura básica._
 
-### 1. Problema con el Factory Method en este contexto
-El código actual utiliza el Factory Method para crear los campos del formulario. Esto está bien cuando solo se quiere generar campos estandarizados y no hay muchos cambios dinámicos en su funcionalidad. Sin embargo, si en el futuro quieres:
-### 2. Ventajas del Patrón Decorator
-El Patrón Decorator te permite extender o modificar el comportamiento de un formulario existente sin alterar su estructura interna. Esto es especialmente útil cuando:
+### 1. Patrón Factory Method:
+El código actual utiliza el Factory Method para crear los campos del formulario. Esto está bien cuando solo se quiere generar campos estandarizados y no hay muchos cambios dinámicos en su funcionalidad. Sin embargo, para hacer cosas como agregar nuevas validaciones o evitar motificaciones en la base de datos con nuevas funcionalidades un cambio en el patrón es necesario, para evitar poca flexibilidad o acomplamiento de codigo.
+### 2. Patrón Decorator:
+Con el Patrón Decorator se puede extender o modificar el comportamiento de un formulario existente sin alterar su estructura interna y ya que con este patrón mantener el codigo limpio y la facilidad de mantener el código incrementan, es la mejor opcion. 
 
 # Inversion de dependencias
 
