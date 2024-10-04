@@ -66,6 +66,89 @@ Protección contra ataques comunes: Implementar protecciones contra ataques como
 
 - Auditorías de seguridad: Realizar auditorías de seguridad regulares y pruebas de penetración para identificar y mitigar vulnerabilidades.
 
+# Aplicación de patrón de diseño de Python.
+
+## 1. Aplicando el Patrón Decorator a los Formularios:
+El objetivo del Patrón Decorator es agregar funcionalidades dinámicas a los formularios (como validaciones adicionales) sin modificar la clase base del formulario. Esto es útil si queremos agregar validaciones específicas según el tipo de receta o ingrediente.
+### Cambios realizados:
+FormValidationDecorator es un decorador que añade validaciones personalizadas dinámicamente, sin modificar directamente las clases de formulario. Esto permite agregar más flexibilidad y manejo condicional sin tocar la estructura de la clase original.
+
+```from django import forms
+from django.utils.translation import gettext_lazy as _
+
+# Decorador para agregar validaciones adicionales al formulario
+class FormValidationDecorator:
+    def _init_(self, form):
+        self.form = form
+
+    def add_validation(self, field, error_message):
+        if not self.form.cleaned_data.get(field):
+            self.form.add_error(field, error_message)
+
+    def is_valid(self):
+        return self.form.is_valid()
+
+
+class RecipeForm(forms.Form):
+    details = forms.CharField(
+        widget=forms.TextInput(attrs={'placeholder': 'E.g. "20 minutes to prepare", "for a celebration", etc.'}),
+        max_length=100,
+        required=False,
+        label="Any specific requests? (preparation time, length, complexity, etc.)",
+    )
+
+    def __create_tuples(lst):
+        return [(elem, elem) for elem in lst]
+
+    preference = forms.ChoiceField(
+        required=False,
+        choices=__create_tuples([
+            _("Any kind of cuisine"),
+            _("African"),
+            _("Caribbean"),
+            _("Central American"),
+            _("Central European"),
+            _("Chinese"),
+            _("East Asian"),
+            _("Eastern European"),
+            _("German"),
+            _("Indian"),
+            _("North American"),
+            _("Northern European"),
+            _("Oceanic"),
+            _("South American"),
+            _("South Asian"),
+            _("South Eastern European"),
+            _("Southern European"),
+            _("Western European"),
+        ]),
+        label="What kind of cuisine are you looking for?",
+    )
+
+    portions = forms.ChoiceField(
+        required=False,
+        choices=__create_tuples([
+            _("1 person"),
+            _("2 people"),
+            _("3 people"),
+            _("4 people"),
+            _("5 people"),
+            _("6 people"),
+            _("7 people"),
+            _("8 people"),
+            _("9 people"),
+            _("+10 people"),
+        ]),
+        label="How many people is the recipe for?",
+    )
+
+
+class IngredientForm(forms.ModelForm):
+    class Meta:
+        model = Ingredient
+        fields = ['name'] 
+```
+
 # Inversion de dependencias
 
 Antes de aplicar el principio DIP, la función create_ingredient interactúa directamente con el modelo Ingredient para crear y guardar ingredientes en la base de datos. Esto hace que la función esté acoplada a los detalles de implementación del modelo, lo cual dificulta cambiar la lógica o realizar pruebas unitarias.
